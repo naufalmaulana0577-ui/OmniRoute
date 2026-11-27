@@ -37,7 +37,7 @@ npm run test:e2e           # optional, aber empfohlen
 
 ## npm Trusted Publishing (Standard seit v3.8.51) — auf Anfrage bereitgestellt, direkt als Fallback
 
-`npm-publish.yml` veröffentlicht über** npm Trusted Publishing (OIDC)** Standardmäßig: Der `stage-npm` Job (von Github gehostet) tauscht das ID-Token von GitHub gegen einen kurzlebigen NPM-Anmeldedatensatz für diesen Lauf aus — Kein langlebiger NPM-Token in den Repository-Geheimnissen, keine 2FA-Eingabeaufforderung, Herkunft angehängt. Das ist die Umgehung der NPM-Sanktionen, da Token, die 2FA überspringen, zurückgezogen werden; Es stellt den vollautomatischen Ablauf wieder her, den das Projekt bis Version 3.8.48 hatte, und behält dabei die WS1-Garantie bei (ein durchgesickertes Token kann nicht alleine veröffentlicht werden, — es gibt kein Token).
+`npm-publish.yml` veröffentlicht über** npm Trusted Publishing (OIDC)** Standardmäßig: Der `stage-npm` Job (von Github gehostet) tauscht das ID-Token von GitHub gegen einen kurzlebigen NPM-Anmeldedatensatz für diesen Lauf aus — Kein langlebiger NPM-Token in den Repository-Geheimnissen, keine 2FA-Eingabeaufforderung, Herkunft angehängt. Das ist die Umgehung der NPM-Sanktionen, da Token, die 2FA überspringen, zurückgezogen werden; Es stellt den vollautomatischen Ablauf wieder her, den das Projekt bis Version 3.8.48 hatte, und behält dabei die WS1-Garantie bei (ein durchgesickertes Token kann nicht allein veröffentlicht werden, — es gibt kein Token).
 
 **Einmalige Einrichtung (Inhaber):** npmjs.com → -Paket `omniroute` → -Einstellungen → _Trusted Publisher_ → GitHub: Eigentümer `diegosouzapw`, Repo `OmniRoute`, Workflow `npm-publish.yml` (Umgebung: keine). Bis dies der Fall ist, schlägt der automatische Schritt mit `ENEEDAUTH` fehl: erneutes Versenden mit `publish_mode=staged` (unten) oder `direct`.
 
@@ -60,7 +60,9 @@ Der npm-publish-Workflow veröffentlicht nicht mehr direkt: Er startet den gepac
 
 **Docker Hub `latest` (erforderlich bei jeder stabilen SemVer Veröffentlichung):** Der `docker-publish` Workflow muss taggen** beide** `X.Y.Z` und, wenn `should-promote-latest.sh` zustimmt, ist dies der höchste stabile SemVer, `:latest` mit dem** gleiche Zusammenfassung** . Nach dem Job: Der Hub `latest` -Digest entspricht dem neuen SemVer -Digest und `last_updated` wird verschoben. Belassen Sie `:latest` nicht auf einem älteren Build, während in den Versionshinweisen Korrekturen erwähnt werden, die nur auf Git vorhanden sind. Verfassen Sie Schnellstarts mit `:latest`; GitOps sollte `X.Y.Z` weiterhin pinnen. Siehe [Docker Release-Kanäle](../guides/DOCKER_GUIDE.md#release-channels) und #10317.
 
-**Docker Hub-Organisations-Repository (`cheaperinference/omniroute`):** Docker Hub kann ein Repository nicht zwischen Namespaces verschieben, daher behält `diegosouzapw/omniroute` seinen Pull-Verlauf und jede Veröffentlichung bei, und der `mirror-org-dockerhub` Job von `docker-publish` kopiert jede veröffentlichte Version (und `:latest` wenn sie hochgestuft wird) von `ghcr.io/cheaper-inference/omniroute` in das Organisations-Repository. Es benötigt die `DOCKERHUB_ORG_USERNAME` / `DOCKERHUB_ORG_TOKEN` -Geheimnisse; Ohne sie bleibt der Job grün mit der Warnung „Docker Hub org Mirror übersprungen“ und die anderen Registrys veröffentlichen normal. Um dort später eine freigegebene Version zu veröffentlichen, führen Sie Folgendes aus:** Aktionen → Docker Image in den Docker Hub org → Run-Workflow spiegeln** mit `version=X.Y.Z` (und `promote_latest` für die höchste stabile Version): Es kopiert die vorhandenen Images, kein Neuaufbau.
+**Docker Hub-Organisations-Repository (`cheaperinference/omniroute`):** Docker Hub kann ein Repository nicht zwischen Namespaces verschieben, daher behält `diegosouzapw/omniroute` seinen Pull-Verlauf und jede Veröffentlichung bei, und der `mirror-org-dockerhub` Job von `docker-publish` kopiert jede veröffentlichte Version (und `:latest` wenn sie hochgestuft wird) von `ghcr.io/cheaper-inference/omniroute` in das Organisations-Repository. Es benötigt die `DOCKERHUB_ORG_USERNAME` / `DOCKERHUB_ORG_TOKEN` -Geheimnisse; Ohne sie bleibt der Job grün mit der Warnung „Docker Hub org Mirror übersprungen“ und die anderen Registrys veröffentlichen normal. Um dort später eine freigegebene Version zu veröffentlichen, führen Sie Folgendes aus:** Aktionen → Docker Image in den Docker Hub org → Run-Workflow spiegeln** mit `version=X.Y.Z` (und `promote_latest` für die höchste stabile Version): Es kopiert die vorhandenen Images, kein Neuaufbau. Die Docker Hub-Übersicht dieses Repositorys wird von Hand festgelegt: Der API, der sie bearbeitet, lehnt Organisationszugriffstoken ab.
+
+Der gleiche Workflow kopiert auch jede Version bis zum 30.06.2027 in das alte GHCR Paket `ghcr.io/diegosouzapw/omniroute`, sodass Installationen, die noch daran angeheftet sind, weiterhin aktualisiert werden. Sein Index trägt die Beschreibung „nach `ghcr.io/cheaper-inference/omniroute` verschoben“. Es benötigt das `GHCR_LEGACY_TOKEN` Geheimnis (ein klassisches persönliches Zugriffstoken von `diegosouzapw` mit `write:packages`); Ohne diese Funktion wird der Job mit der Warnung „Legacy GHCR Mirror übersprungen“ übersprungen.
 
 ## Hotfix-Schnellspur (Label `hotfix`)
 
@@ -399,7 +401,7 @@ Der Develop-Bump-Commit wird mit Git-Plumbing erstellt (kein Arbeitsbaum wird be
 gh workflow run preview-artifact.yml -f pr_number=<N>   # or add the `preview-artifact` label
 gh run download <run-id> --name preview-artifact-pr<N>-<sha7> --dir preview
 cd preview && sha256sum -c SHA256SUMS
-gh attestation verify omniroute-*.tgz --repo diegosouzapw/OmniRoute
+gh attestation verify omniroute-*.tgz --repo cheaper-inference/OmniRoute
 npm install -g ./omniroute-*.tgz                          # preview install
 ```
 
@@ -409,7 +411,7 @@ Der Lauf führt `npm ci`, `npm run build:release`, `npm run check:pack-artifact`
 
 1. GO wurde in [LTS_GO_NO_GO.md](./LTS_GO_NO_GO.md) aufgezeichnet.
 2. `npm run release:dry-run-lts-cut -- --from v3.9.0` gibt `RESULT: READY` aus.
-3. Erstellen Sie die Zweige auf `origin` manuell mit den Befehlen, die im Probelauf — gedruckt werden. Das Skript weigert sich, sie an `origin` zu übertragen. Um einen überprüften Entwicklungs-Commit wiederzuverwenden, führen Sie zuerst die `--execute` Probe auf der 3.9.0-Spitze für Ihren Fork aus; Es gibt beide SHAs aus und die gleichen Commits können gepusht werden:
+3. Erstellen Sie die Zweige auf `origin` manuell mit den Befehlen, die im Probelauf — gedruckt werden. Das Skript weigert sich, sie an `origin` zu übertragen. Um einen überprüften Entwicklungs-Commit wiederzuverwenden, führen Sie zuerst die `--execute` Probe auf der 3.9.0-Spitze gegen Ihren Fork durch; Es gibt beide SHAs aus und die gleichen Commits können gepusht werden:
 
    ```bash
    git push origin <stable-sha>:refs/heads/stable/v3 <develop-sha>:refs/heads/develop

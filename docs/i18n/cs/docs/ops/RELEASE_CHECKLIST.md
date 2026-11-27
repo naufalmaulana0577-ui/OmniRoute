@@ -58,9 +58,11 @@ Pracovní postup npm-publish již nepublikuje přímo: zavede zabalený tarball 
 
 **Příručka rozbitého artefaktu (beze změny):** `npm deprecate omniroute@<bad> "<reason> — use <fixed>"` jako výchozí reflex (minuty, reverzibilní); `npm unpublish` pouze uvnitř okna 72h/no-dependents a nikdy jako první tah. Docker: nikdy nepřepisujte značku verze — rollback je přesměrování `latest` na poslední dobrý výtah.
 
-**Docker Hub `latest` (vyžadováno při každém stabilním publikování SemVer ):** pracovní postup `docker-publish` musí označit** obě** `X.Y.Z` a pokud `should-promote-latest.sh` souhlasí, jedná se o nejvyšší stabilní SemVer, `:latest` s** stejný digest** . Po úloze: Hub `latest` digest se rovná novému SemVer digest a `last_updated` se přesunul. Nenechávejte `:latest` na starším sestavení, dokud poznámky k vydání hovoří o opravách, které existují pouze na Gitu. Rychlé skládání použijte `:latest`; GitOps by měl nadále připínat `X.Y.Z`. Viz [kanály vydání Docker](../guides/DOCKER_GUIDE.md#release-channels) a #10317.
+**Docker Hub `latest` (vyžadováno při každém stabilním publikování SemVer ):** pracovní postup `docker-publish` musí označit** obě** `X.Y.Z` a když `should-promote-latest.sh` souhlasí, jedná se o nejvyšší stabilní SemVer, `:latest` s** stejný digest** . Po úloze: Hub `latest` digest se rovná novému SemVer digest a `last_updated` se přesunul. Nenechávejte `:latest` na starším sestavení, dokud poznámky k vydání hovoří o opravách, které existují pouze na Gitu. Rychlé skládání použijte `:latest`; GitOps by měl nadále připínat `X.Y.Z`. Viz [kanály vydání Docker](../guides/DOCKER_GUIDE.md#release-channels) a #10317.
 
-**Úložiště organizace Docker Hub (`cheaperinference/omniroute`):** Docker Hub nemůže přesouvat úložiště mezi jmennými prostory, takže `diegosouzapw/omniroute` uchovává svou historii stahování a každé vydání a úloha `mirror-org-dockerhub` `docker-publish` zkopíruje každou vydanou verzi (a `:latest` při povýšení) ze `ghcr.io/cheaper-inference/omniroute` do úložiště organizace. Potřebuje tajemství `DOCKERHUB_ORG_USERNAME` / `DOCKERHUB_ORG_TOKEN` ; bez nich zůstane úloha zelená s varováním „Docker Hub org mirror skipped“ a ostatní registry publikují normálně. Chcete-li tam později publikovat vydanou verzi, spusťte** Akce → Zrcadlení obrazu Docker do Docker Hub org → Spusťte pracovní postup** s `version=X.Y.Z` (a `promote_latest` pro nejvyšší stabilní verzi): zkopíruje stávající obrazy, bez přestavby.
+**Úložiště organizace Docker Hub (`cheaperinference/omniroute`):** Docker Hub nemůže přesouvat úložiště mezi jmennými prostory, takže `diegosouzapw/omniroute` uchovává svou historii stahování a každé vydání a úloha `mirror-org-dockerhub` `docker-publish` zkopíruje každou vydanou verzi (a `:latest` při povýšení) ze `ghcr.io/cheaper-inference/omniroute` do úložiště organizace. Potřebuje tajemství `DOCKERHUB_ORG_USERNAME` / `DOCKERHUB_ORG_TOKEN` ; bez nich zůstane úloha zelená s varováním „Docker Hub org mirror skipped“ a ostatní registry publikují normálně. Chcete-li tam později publikovat vydanou verzi, spusťte** Akce → Zrcadlení obrazu Docker do Docker Hub org → Spusťte pracovní postup** s `version=X.Y.Z` (a `promote_latest` pro nejvyšší stabilní verzi): zkopíruje stávající obrazy, bez přestavby. Přehled Docker centra tohoto úložiště je nastaven ručně: API, které jej upravuje, odmítá přístupové tokeny organizace.
+
+Stejný pracovní postup také zkopíruje každé vydání do staršího balíčku GHCR `ghcr.io/diegosouzapw/omniroute` až do 30. 6. 2027, takže instalace, které jsou k němu stále připojené, se neustále aktualizují; jeho index nese popis "přesunuto do `ghcr.io/cheaper-inference/omniroute`". Potřebuje tajemství `GHCR_LEGACY_TOKEN` (klasický osobní přístupový token `diegosouzapw` s `write:packages`); bez něj tato úloha přeskakuje s varováním „Přeskočení zrcadla staršího GHCR “.
 
 ## Zrychlený režim pro opravy (štítek `hotfix`)
 
@@ -399,7 +401,7 @@ Vyvíjecí bump odevzdání je vytvořeno pomocí git plumbing (nedotkne se žá
 gh workflow run preview-artifact.yml -f pr_number=<N>   # or add the `preview-artifact` label
 gh run download <run-id> --name preview-artifact-pr<N>-<sha7> --dir preview
 cd preview && sha256sum -c SHA256SUMS
-gh attestation verify omniroute-*.tgz --repo diegosouzapw/OmniRoute
+gh attestation verify omniroute-*.tgz --repo cheaper-inference/OmniRoute
 npm install -g ./omniroute-*.tgz                          # preview install
 ```
 

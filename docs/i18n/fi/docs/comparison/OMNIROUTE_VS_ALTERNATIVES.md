@@ -11,7 +11,7 @@ Objektiivinen ominaisuuksien vertailu suosittuihin avoimen lähdekoodin AI reiti
 | Ominaisuus                                             |                  OmniRoute 3.8                  |      LiteLLM 1.x      | OpenRouter (SaaS) |   Portavain   |
 | ------------------------------------------------------ | :---------------------------------------------: | :-------------------: | :---------------: | :-----------: |
 | **Palveluntarjoajat**                                  |                     **329**                     |         ~100          |        ~50        |      ~30      |
-| **Free/no-auth -luettelomerkinnät**                    |                     **155**                     |          n/a          |     läpikulku     |      n/a      |
+| **Palveluntarjoajat, joilla on ilmainen pääsy**        |                **50 ilmaiseksi**                |          n/a          |     läpikulku     |      n/a      |
 | **Itsenäinen isäntä**                                  |                       ✅                        |          ✅           |        ❌         |   ⚠ maksoi    |
 | **OAuth -luettelomerkinnät**                           |                     **23**                      |      osittainen       |        ❌         |      ❌       |
 | **Automaattiset varayhdistelmät**                      |                **22 strategiaa**                | prioriteettipohjainen |   tasopohjainen   |  painotettu   |
@@ -38,7 +38,7 @@ Objektiivinen ominaisuuksien vertailu suosittuihin avoimen lähdekoodin AI reiti
 
 ## Milloin valita OmniRoute
 
-- Isäntät itse ja haluat** palveluntarjoajan enimmäiskattavuus** (394 palveluntarjoajaa, 155 free/no-auth -luettelomerkintää)
+- Isäntät itse ja haluat** palveluntarjoajan enimmäiskattavuus** (394 palveluntarjoajaa, 50 ilmaisella pääsyllä)
 - Tarvitset a** sisäänrakennettu MCP -palvelin** (LLM työkalut, muisti, työkaluina näkyvät taidot)
 - Tarvitset**A2A protokolla** agenttien välisiä työnkulkuja varten
 - Haluat** sormenjälkien salailu** (JA3/JA4) välttääksesi ylävirran CAPTCHAs havaitsemisen

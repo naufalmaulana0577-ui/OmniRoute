@@ -60,7 +60,9 @@ npm-publish სამუშაო პროცესი პირდაპირ
 
 **Docker Hub `latest` (აუცილებელია ყოველი სტაბილური SemVer გამოქვეყნებისთვის):** `docker-publish` სამუშაო ნაკადი უნდა მონიშნოს** ორივე** `X.Y.Z` და, როდესაც `should-promote-latest.sh` ეთანხმება, ეს არის უმაღლესი სტაბილური SemVer, `:latest` ერთად** იგივე დაიჯესტი** . სამუშაოს შემდეგ: Hub `latest` დაიჯესტი უდრის ახალ SemVer დაიჯესტს და `last_updated` გადატანილს. არ დატოვოთ `:latest` ძველ ნაგებობაზე, სანამ გამოშვების შენიშვნები საუბრობენ შესწორებებზე, რომლებიც მხოლოდ git-ზე არსებობს. სწრაფი სტარტების შედგენა `:latest` გამოყენებით; GitOps უნდა გააგრძელოს `X.Y.Z` დამაგრება. იხილეთ [Docker გამოშვების არხები](../guides/DOCKER_GUIDE.md#release-channels) და #10317.
 
-**Docker Hub ორგანიზაციის საცავი (`cheaperinference/omniroute`):** Docker Hub-ს არ შეუძლია გადაიტანოს საცავი სახელთა სივრცეებს შორის, ამიტომ `diegosouzapw/omniroute` ინახავს თავის მოზიდვის ისტორიას და ყოველ გამოშვებას, ხოლო `mirror-org-dockerhub` სამუშაო `docker-publish` აკოპირებს თითოეულ გამოშვებულ ვერსიას (და `:latest` დაწინაურებისას) `ghcr.io/cheaper-inference/omniroute` დან ორგანიზაციის საცავში. მას სჭირდება `DOCKERHUB_ORG_USERNAME` / `DOCKERHUB_ORG_TOKEN` საიდუმლოებები; მათ გარეშე სამუშაო რჩება მწვანე გაფრთხილებით "Docker Hub org mirror skipped" და სხვა რეესტრები აქვეყნებენ ჩვეულებრივად. გამოქვეყნებული ვერსიის იქ მოგვიანებით გამოსაქვეყნებლად, გაუშვით** ქმედებები → ასახეთ Docker გამოსახულება Docker Hub org → სამუშაო ნაკადის გაშვება** `version=X.Y.Z` ით (და `promote_latest` უმაღლესი სტაბილური ვერსიისთვის): ის აკოპირებს არსებულ სურათებს, რეკონსტრუქციის გარეშე.
+**Docker Hub ორგანიზაციის საცავი (`cheaperinference/omniroute`):** Docker Hub-ს არ შეუძლია გადაიტანოს საცავი სახელთა სივრცეებს შორის, ამიტომ `diegosouzapw/omniroute` ინახავს თავის მოზიდვის ისტორიას და ყოველ გამოშვებას, ხოლო `mirror-org-dockerhub` სამუშაო `docker-publish` აკოპირებს თითოეულ გამოშვებულ ვერსიას (და `:latest` დაწინაურებისას) `ghcr.io/cheaper-inference/omniroute` დან ორგანიზაციის საცავში. მას სჭირდება `DOCKERHUB_ORG_USERNAME` / `DOCKERHUB_ORG_TOKEN` საიდუმლოებები; მათ გარეშე სამუშაო რჩება მწვანე გაფრთხილებით "Docker Hub org mirror skipped" და სხვა რეესტრები აქვეყნებენ ჩვეულებრივად. გამოქვეყნებული ვერსიის იქ მოგვიანებით გამოსაქვეყნებლად, გაუშვით** ქმედებები → ასახეთ Docker გამოსახულება Docker Hub org → სამუშაო ნაკადის გაშვება** `version=X.Y.Z` ით (და `promote_latest` უმაღლესი სტაბილური ვერსიისთვის): ის აკოპირებს არსებულ სურათებს, რეკონსტრუქციის გარეშე. ამ საცავის Docker Hub მიმოხილვა დაყენებულია ხელით: API, რომელიც მას არედაქტირებს, უარყოფს ორგანიზაციის წვდომის ტოკენებს.
+
+იგივე სამუშაო პროცესი ასევე აკოპირებს ყველა გამოშვებას მოძველებულ GHCR პაკეტში `ghcr.io/diegosouzapw/omniroute` 2027-06-30 წლამდე, ასე რომ, ინსტალაციები კვლავ მიმაგრებული განახლდება; მისი ინდექსი შეიცავს "გადავიდა `ghcr.io/cheaper-inference/omniroute`" აღწერას. მას სჭირდება `GHCR_LEGACY_TOKEN` საიდუმლო ( `diegosouzapw` ს კლასიკური პერსონალური წვდომის ნიშანი `write:packages` თან ერთად); ამის გარეშე, სამუშაო გამოტოვებს გაფრთხილებით "Legacy GHCR mirror skipped".
 
 ## Hotfix-ის სწრაფი ზოლი (ჭდე `hotfix`)
 
@@ -399,7 +401,7 @@ node scripts/release/dry-run-lts-cut.mjs --execute --rollback --remote rehearsal
 gh workflow run preview-artifact.yml -f pr_number=<N>   # or add the `preview-artifact` label
 gh run download <run-id> --name preview-artifact-pr<N>-<sha7> --dir preview
 cd preview && sha256sum -c SHA256SUMS
-gh attestation verify omniroute-*.tgz --repo diegosouzapw/OmniRoute
+gh attestation verify omniroute-*.tgz --repo cheaper-inference/OmniRoute
 npm install -g ./omniroute-*.tgz                          # preview install
 ```
 
@@ -409,7 +411,7 @@ npm install -g ./omniroute-*.tgz                          # preview install
 
 1. GO ჩაწერილი [LTS_GO_NO_GO.მდ](./LTS_GO_NO_GO.md).
 2. `npm run release:dry-run-lts-cut -- --from v3.9.0` ბეჭდავს `RESULT: READY`.
-3. შექმენით ტოტები `origin` ზე ხელით ბრძანებებით dry-run prints — სკრიპტი უარს ამბობს `origin` ზე გადასვლაზე. განხილული განვითარების commit-ის ხელახლა გამოსაყენებლად, ჯერ გაიარეთ `--execute` რეპეტიცია 3.9.0 წვერით თქვენი ჩანგლის წინააღმდეგ; ის ბეჭდავს ორივე SHAs და იგივე დავალებების შესრულება შესაძლებელია:
+3. შექმენით ტოტები `origin` ზე ხელით ბრძანებებით dry-run prints — სკრიპტი უარს ამბობს `origin` ზე გადასვლაზე. განხილული განვითარების commit-ის ხელახლა გამოსაყენებლად, ჯერ გაიარეთ `--execute` რეპეტიცია 3.9.0 წვერით თქვენი ჩანგლის საწინააღმდეგოდ; ის ბეჭდავს ორივე SHAs და იგივე დავალებების შესრულება შესაძლებელია:
 
    ```bash
    git push origin <stable-sha>:refs/heads/stable/v3 <develop-sha>:refs/heads/develop

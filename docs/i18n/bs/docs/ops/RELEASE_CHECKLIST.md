@@ -58,9 +58,11 @@ Radni tok npm-publish više se ne objavljuje direktno: pokreće upakovani tarbal
 
 **Knjiga slomljenih artefakata (nepromijenjena):** `npm deprecate omniroute@<bad> "<reason> — use <fixed>"` kao podrazumevani refleks (minuti, reverzibilni); `npm unpublish` samo unutar 72h/no-dependents prozora i nikada kao prvi potez. Docker: nikad ne prepisivati oznaku verzije — rollback je ponovno usmjeravanje `latest` na posljednji dobar sažetak.
 
-**Docker Hub `latest` (potrebno pri svakom stabilnom SemVer objavljivanju):** `docker-publish` radni tok mora označiti** oboje** `X.Y.Z` i, kada se `should-promote-latest.sh` slaže ovo je najviša stabilna SemVer, `:latest` sa** isti digest** . Nakon posla: Hub `latest` digest jednak je novom SemVer digest i `last_updated` premješten. Ne ostavljajte `:latest` na starijoj verziji dok bilješke o izdanju govore o popravkama koje postoje samo na git-u. Sastavljanje brzih početaka koristite `:latest`; GitOps bi trebao nastaviti zakačiti `X.Y.Z`. Pogledajte [kanale izdanja Docker](../guides/DOCKER_GUIDE.md#release-channels) i #10317.
+**Docker Hub `latest` (potrebno pri svakom stabilnom SemVer objavljivanju):** `docker-publish` radni tok mora označiti** oboje** `X.Y.Z` i, kada se `should-promote-latest.sh` slaže ovo je najviša stabilna SemVer, `:latest` sa** isti digest** . Nakon posla: Hub `latest` digest jednak je novom SemVer digest i `last_updated` premješten. Ne ostavljajte `:latest` na starijoj verziji dok bilješke o izdanju govore o popravkama koje postoje samo na git-u. Sastavljanje brzih početaka koristite `:latest`; GitOps bi trebao nastaviti zakačiti `X.Y.Z`. Pogledajte [Docker kanale izdanja](../guides/DOCKER_GUIDE.md#release-channels) i #10317.
 
-**Organizacijsko spremište Docker Hub (`cheaperinference/omniroute`):** Docker Hub ne može premještati spremište između imenskih prostora, tako da `diegosouzapw/omniroute` čuva svoju povijest povlačenja i svako izdanje, a `mirror-org-dockerhub` posao `docker-publish` a kopira svaku objavljenu verziju (i `:latest` kada se promovira) iz `ghcr.io/cheaper-inference/omniroute` u spremište organizacije. Potrebne su `DOCKERHUB_ORG_USERNAME` / `DOCKERHUB_ORG_TOKEN` tajne; bez njih posao ostaje zelen sa upozorenjem "Docker Hub org ogledalo preskočeno" i drugi registri se objavljuju normalno. Da biste kasnije tamo objavili objavljenu verziju, pokrenite** Radnje → Preslikavanje Docker slike u Docker Hub org → Pokreni radni tok** sa `version=X.Y.Z` (i `promote_latest` za najvišu stabilnu verziju): kopira postojeće slike, bez rekonstrukcije.
+**Organizacijsko spremište Docker Hub (`cheaperinference/omniroute`):** Docker Hub ne može premještati spremište između prostora imena, tako da `diegosouzapw/omniroute` čuva svoju povijest povlačenja i svako izdanje, a `mirror-org-dockerhub` posao `docker-publish` kopira svaku objavljenu verziju (i `:latest` kada se promovira) iz `ghcr.io/cheaper-inference/omniroute` u spremište organizacije. Potrebne su `DOCKERHUB_ORG_USERNAME` / `DOCKERHUB_ORG_TOKEN` tajne; bez njih posao ostaje zelen sa upozorenjem "Docker Hub org ogledalo preskočeno" i drugi registri se objavljuju normalno. Da biste kasnije tamo objavili objavljenu verziju, pokrenite** Akcije → Preslikavanje Docker slike na Docker Hub org → Pokreni radni tok** sa `version=X.Y.Z` (i `promote_latest` za najvišu stabilnu verziju): kopira postojeće slike, bez rekonstrukcije. Docker Hub pregled tog spremišta se postavlja ručno: API koji ga uređuje odbija tokene za pristup organizaciji.
+
+Isti tok rada također kopira svako izdanje u naslijeđeni GHCR paket `ghcr.io/diegosouzapw/omniroute` do 30.06.2027, tako da se instalacije koje su još uvijek zakačene za njega nastavljaju ažurirati; njegov indeks nosi opis "premješteno u `ghcr.io/cheaper-inference/omniroute`". Potrebna mu je tajna `GHCR_LEGACY_TOKEN` (klasični lični token za pristup `diegosouzapw` sa `write:packages`); bez toga taj posao preskače sa upozorenjem "Legacy GHCR mirror preskočen".
 
 ## Ubrzana traka za hitne ispravke (oznaka `hotfix`)
 
@@ -399,7 +401,7 @@ Urezivanje bump-a za razvoj je izgrađeno pomoću git-a (nijedno radno stablo se
 gh workflow run preview-artifact.yml -f pr_number=<N>   # or add the `preview-artifact` label
 gh run download <run-id> --name preview-artifact-pr<N>-<sha7> --dir preview
 cd preview && sha256sum -c SHA256SUMS
-gh attestation verify omniroute-*.tgz --repo diegosouzapw/OmniRoute
+gh attestation verify omniroute-*.tgz --repo cheaper-inference/OmniRoute
 npm install -g ./omniroute-*.tgz                          # preview install
 ```
 

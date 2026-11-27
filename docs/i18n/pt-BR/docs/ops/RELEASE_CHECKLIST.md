@@ -60,7 +60,9 @@ O fluxo de trabalho npm-publish não publica mais diretamente: ele inicializa o 
 
 **Docker Hub `latest` (obrigatório em cada publicação SemVer estável):** o fluxo de trabalho `docker-publish` deve marcar** ambos** `X.Y.Z` e, quando `should-promote-latest.sh` concorda, este é o SemVer estável mais alto, `:latest` com o** mesmo resumo** . Após o trabalho: Hub `latest` digest é igual ao novo SemVer digest e `last_updated` movido. Não deixe `:latest` em uma versão mais antiga enquanto as notas de lançamento falam sobre correções que só existem no git. Componha guias de início rápido usando `:latest`; GitOps deve continuar fixando `X.Y.Z`. Consulte [canais de lançamento Docker](../guides/DOCKER_GUIDE.md#release-channels) e #10317.
 
-**Repositório da organização Docker Hub (`cheaperinference/omniroute`):** Docker Hub não pode mover um repositório entre namespaces, então `diegosouzapw/omniroute` mantém seu histórico de pull e cada lançamento, e o trabalho `mirror-org-dockerhub` do `docker-publish` copia cada versão lançada (e `:latest` quando promovido) do `ghcr.io/cheaper-inference/omniroute` para o repositório da organização. Ele precisa dos segredos `DOCKERHUB_ORG_USERNAME` / `DOCKERHUB_ORG_TOKEN` ; sem eles, o trabalho permanece verde com um aviso "espelho Docker Hub org ignorado" e os outros registros são publicados normalmente. Para publicar uma versão lançada posteriormente, execute** Ações → Espelhar imagem Docker no Docker Hub org → Executar fluxo de trabalho** com `version=X.Y.Z` (e `promote_latest` para a versão estável mais alta): copia as imagens existentes, sem reconstrução.
+**Repositório da organização Docker Hub (`cheaperinference/omniroute`):** Docker Hub não pode mover um repositório entre namespaces, então `diegosouzapw/omniroute` mantém seu histórico de pull e cada lançamento, e o trabalho `mirror-org-dockerhub` do `docker-publish` copia cada versão lançada (e `:latest` quando promovido) do `ghcr.io/cheaper-inference/omniroute` para o repositório da organização. Ele precisa dos segredos `DOCKERHUB_ORG_USERNAME` / `DOCKERHUB_ORG_TOKEN` ; sem eles, o trabalho permanece verde com um aviso "espelho Docker Hub org ignorado" e os outros registros são publicados normalmente. Para publicar uma versão lançada posteriormente, execute** Ações → Espelhar imagem Docker no Docker Hub org → Executar fluxo de trabalho** com `version=X.Y.Z` (e `promote_latest` para a versão estável mais alta): copia as imagens existentes, sem reconstrução. A visão geral do Docker Hub desse repositório é definida manualmente: o API que o edita rejeita os tokens de acesso da organização.
+
+O mesmo fluxo de trabalho também copia cada versão para o pacote GHCR herdado `ghcr.io/diegosouzapw/omniroute` até 30/06/2027, portanto, as instalações ainda fixadas nele continuam sendo atualizadas; seu índice carrega uma descrição "movido para `ghcr.io/cheaper-inference/omniroute`". Ele precisa do segredo `GHCR_LEGACY_TOKEN` (um token de acesso pessoal clássico do `diegosouzapw` com `write:packages`); sem ele, o trabalho é ignorado com um aviso "Espelho GHCR legado ignorado".
 
 ## Via Rápida de Hotfix (rótulo `hotfix`)
 
@@ -399,7 +401,7 @@ O commit bump de desenvolvimento é construído com git plumbing (nenhuma árvor
 gh workflow run preview-artifact.yml -f pr_number=<N>   # or add the `preview-artifact` label
 gh run download <run-id> --name preview-artifact-pr<N>-<sha7> --dir preview
 cd preview && sha256sum -c SHA256SUMS
-gh attestation verify omniroute-*.tgz --repo diegosouzapw/OmniRoute
+gh attestation verify omniroute-*.tgz --repo cheaper-inference/OmniRoute
 npm install -g ./omniroute-*.tgz                          # preview install
 ```
 

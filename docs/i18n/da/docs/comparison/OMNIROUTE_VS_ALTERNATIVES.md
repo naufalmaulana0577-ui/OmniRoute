@@ -6,12 +6,12 @@
 
 Objektiv funktionssammenligning vs populære open source AI routere.
 
-> **Metode** : Offentlige reposer revideret 2026-Q2. Versioner som anført. Indsend rettelser via PR — vi ønsker, at dette er nøjagtigt.
+> **Metodik** : Offentlige reposer revideret 2026-Q2. Versioner som anført. Indsend rettelser via PR — vi ønsker, at dette er nøjagtigt.
 
 | Feature                                                |               OmniRoute 3.8                |     LiteLLM 1.x      | OpenRouter (SaaS) |  Portnøgle  |
 | ------------------------------------------------------ | :----------------------------------------: | :------------------: | :---------------: | :---------: |
 | **Udbydere**                                           |                  **329**                   |         ~100         |        ~50        |     ~30     |
-| **Free/no-auth katalogindgange**                       |                  **155**                   |         n/a          |     gennemløb     |     n/a     |
+| **Udbydere med gratis adgang**                         |           **50 med fri adgang**            |         n/a          |     gennemløb     |     n/a     |
 | **Selvværtbar**                                        |                     ✅                     |          ✅          |        ❌         |  ⚠ betalt   |
 | **OAuth katalogindgange**                              |                   **23**                   |        delvis        |        ❌         |     ❌      |
 | **Auto-fallback-kombinationer**                        |             **22 strategier**              | prioriteringsbaseret |   tier-baseret    |   vægtet    |
@@ -38,11 +38,11 @@ Objektiv funktionssammenligning vs populære open source AI routere.
 
 ## Hvornår skal man vælge OmniRoute
 
-- Du er selvvært og ønsker** maksimal udbyderdækning** (394 udbydere, 155 free/no-auth katalogindgange)
+- Du er selvvært og ønsker** maksimal udbyderdækning** (394 udbydere, 50 med gratis adgang)
 - Du har brug for en** indbygget MCP server** (LLM værktøjer, hukommelse, færdigheder eksponeret som værktøjer)
 - Du har brug for**A2A protokol** til agent-til-agent arbejdsgange
 - Du vil have** fingeraftryk stealth** (JA3/JA4) for at undgå detektion af opstrøms CAPTCHAs
-- Du har brug for** virksomhedsfunktioner** (værgelænder, evaler, revisionsspor) uden en SaaS -regning
+- Du har brug for** virksomhedsfunktioner** (gelænder, evaler, revisionsspor) uden en SaaS -regning
 
 ## Hvornår du bør vælge LiteLLM
 

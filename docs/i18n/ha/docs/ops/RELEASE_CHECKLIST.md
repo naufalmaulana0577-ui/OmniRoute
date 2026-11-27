@@ -58,9 +58,11 @@ Gudun aiki na npm-buga ba ya bugawa kai tsaye: yana yin takalmin ƙwallon ƙwall
 
 **Littafin wasan kwaikwayo mai karye (ba a canzawa):** `npm deprecate omniroute@<bad> "<reason> — use <fixed>"` a matsayin tsoho reflex (mintuna, mai juyawa); `npm unpublish` kawai a cikin taga 72h/no-dependents kuma bai taɓa zama farkon motsi ba. Docker: kar a sake rubuta tambarin sigar — rollback yana sake nuna `latest` zuwa mafi kyawu na ƙarshe.
 
-**Docker Hub `latest` (da ake buƙata akan kowane tsayayye SemVer buga):** aikin `docker-publish` dole ne ya sanya alama** duka biyu** `X.Y.Z` kuma, lokacin da `should-promote-latest.sh` ya yarda wannan shine mafi girman tsayayyen SemVer, `:latest` tare da** iri guda** . Bayan aikin: Hub `latest` narkewa yayi daidai da sabon narkar SemVer kuma `last_updated` ya motsa. Kar a bar `:latest` akan ginin da aka dade yayin sakin bayanan suna magana game da gyare-gyare waɗanda kawai ke kan git. Rubuta saurin farawa amfani da `:latest`; GitOps ya kamata ya ci gaba da pinning `X.Y.Z`. Duba [tashoshin sakin Docker](../guides/DOCKER_GUIDE.md#release-channels) da #10317.
+**Docker Hub `latest` (da ake buƙata akan kowane tsayayye SemVer buga):** aikin `docker-publish` dole ne ya sanya alama** duka biyu** `X.Y.Z` kuma, lokacin da `should-promote-latest.sh` ya yarda wannan shine mafi girman tsayayyen SemVer, `:latest` tare da** iri guda** . Bayan aikin: Hub `latest` narkewa yayi daidai da sabon narkar SemVer kuma `last_updated` ya motsa. Kar a bar `:latest` akan ginin da aka dade yayin sakin bayanan suna magana game da gyare-gyare waɗanda kawai ke kan git. Rubuta saurin farawa amfani da `:latest`; GitOps yakamata yaci gaba da pinning `X.Y.Z`. Duba [tashoshin sakin Docker](../guides/DOCKER_GUIDE.md#release-channels) da #10317.
 
-**ma'ajiyar kungiyar Docker Hub (`cheaperinference/omniroute`):** Docker Hub ba zai iya motsa wurin ajiya tsakanin wuraren suna ba, don haka `diegosouzapw/omniroute` yana adana tarihin ja da kowane saki, da aikin `mirror-org-dockerhub` na `docker-publish` kowace sigar da aka fitar (da `:latest` lokacin da aka inganta) daga `ghcr.io/cheaper-inference/omniroute` zuwa ma'ajiyar kungiya. Yana buƙatar asirin `DOCKERHUB_ORG_USERNAME` / `DOCKERHUB_ORG_TOKEN` ; ba tare da su ba aikin yana tsayawa kore tare da "Docker Hub org madubi ya tsallake" gargadi kuma sauran rajista suna bugawa akai-akai. Don buga sigar da aka saki a can daga baya, gudu** Ayyukan → Mirror Docker hoto zuwa Docker Hub org → Gudun aikin aiki** tare da `version=X.Y.Z` (da `promote_latest` don mafi girman juzu'i): yana kwafin hotunan da ke akwai, babu sake ginawa.
+**ma'ajiyar kungiyar Docker Hub (`cheaperinference/omniroute`):** Docker Hub ba zai iya matsar da ma'aji tsakanin wuraren suna ba, don haka `diegosouzapw/omniroute` yana adana tarihin ja da kowane saki, da aikin `mirror-org-dockerhub` na `docker-publish` kowace sigar da aka fitar (da `:latest` lokacin da aka haɓaka) daga `ghcr.io/cheaper-inference/omniroute` zuwa ma'ajiyar kungiya. Yana buƙatar asirin `DOCKERHUB_ORG_USERNAME` / `DOCKERHUB_ORG_TOKEN` ; ba tare da su ba aikin yana tsayawa kore tare da gargadin "Docker Hub org" kuma sauran masu yin rajista suna bugawa akai-akai. Don buga sigar da aka saki a can daga baya, gudu** Ayyukan → Mirror Docker hoto zuwa Docker Hub org → Gudun aikin aiki** tare da `version=X.Y.Z` (da `promote_latest` don mafi girman juzu'i): yana kwafin hotunan da ke akwai, babu sake ginawa. An saita wannan bayyani na Docker Hub da hannu: API da ke gyara shi ya ƙi Alamar Samun Ƙungiya.
+
+Gudun aiki iri ɗaya kuma yana kwafin kowane saki zuwa gadar GHCR kunshin `ghcr.io/diegosouzapw/omniroute` har zuwa 2027-06-30, don haka shigar da har yanzu yana rataye shi a ci gaba da sabuntawa; Fihirisar sa tana ɗauke da bayanin "motsawa zuwa `ghcr.io/cheaper-inference/omniroute`". Yana buƙatar sirrin `GHCR_LEGACY_TOKEN` (alamar samun dama ta sirri na `diegosouzapw` tare da `write:packages`); ba tare da shi ba aikin ya tsallake tare da gargadin "Legacy GHCR madubi ya tsallake".
 
 ## Hanyar Gaggawa ta Hotfix (lakabi `hotfix`)
 
@@ -355,7 +357,7 @@ Kafin fitar da kowace siga ta v3.8.x, tabbatar da waɗannan ƙarin abubuwa:
 
 ---
 
-## 3.9.0 LTS yanke (sake karantawa a cikin 3.8.58)
+## 3.9.0 LTS yanke (an sake karantawa a cikin 3.8.58)
 
 Bayan v3.8.59 siga na gaba shine 3.9.0, kuma titinsa ya zama rassa guda biyu masu tsayi: `stable/v3` (layin v3 LTS, npm `latest`) da `develop` (v4, bumped zuwa 4.0.0, npm `nightly`). Samfurin branch/channel, tashar jiragen ruwa na gaba da alamun suna cikin [RELEASE_STRATEGY.md](./RELEASE_STRATEGY.md) ; shirin yana cikin [ROADMAP](../../ROADMAP.md) (Phase 3). Yanke yana gudana sau ɗaya; 3.8.58 yana karantawa daga ƙarshe zuwa ƙare akan cokali mai yatsa, kuma 3.8.59 yana rufe tare da [lissafin GO/NO-GO](./LTS_GO_NO_GO.md).
 
@@ -399,7 +401,7 @@ An gina ƙaƙƙarfan ƙaddamarwa tare da git plumbing (ba a taɓa bishiyar mai a
 gh workflow run preview-artifact.yml -f pr_number=<N>   # or add the `preview-artifact` label
 gh run download <run-id> --name preview-artifact-pr<N>-<sha7> --dir preview
 cd preview && sha256sum -c SHA256SUMS
-gh attestation verify omniroute-*.tgz --repo diegosouzapw/OmniRoute
+gh attestation verify omniroute-*.tgz --repo cheaper-inference/OmniRoute
 npm install -g ./omniroute-*.tgz                          # preview install
 ```
 

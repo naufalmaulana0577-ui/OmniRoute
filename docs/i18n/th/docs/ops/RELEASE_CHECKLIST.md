@@ -60,7 +60,9 @@ npm run test:e2e           # ไม่บังคับ แต่แนะน�
 
 **Docker Hub `latest` (จำเป็นสำหรับการเผยแพร่ SemVer ที่เสถียรทุกรายการ):** เวิร์กโฟลว์ `docker-publish` ต้องติดแท็ก** ทั้งคู่** `X.Y.Z` และเมื่อ `should-promote-latest.sh` เห็นด้วย นี่คือความเสถียรสูงสุด SemVer, `:latest` ด้วย** ย่อยเดียวกัน** . หลังเลิกงาน: Hub `latest` digest เท่ากับ SemVer digest ใหม่และ `last_updated` ถูกย้าย อย่าทิ้ง `:latest` ไว้บนบิลด์เก่า ในขณะที่บันทึกประจำรุ่นพูดถึงการแก้ไขที่มีอยู่บน git เท่านั้น เขียนการเริ่มต้นอย่างรวดเร็วใช้ `:latest`; GitOps ควรปักหมุด `X.Y.Z` ต่อไป ดู [ช่องทางการเผยแพร่Docker](../guides/DOCKER_GUIDE.md#release-channels) และ #10317
 
-**พื้นที่เก็บข้อมูลองค์กร Docker Hub (`cheaperinference/omniroute`):** Docker Hub ไม่สามารถย้ายที่เก็บระหว่างเนมสเปซได้ ดังนั้น `diegosouzapw/omniroute` จะเก็บประวัติการดึงและทุกรีลีส และงาน `mirror-org-dockerhub` ของ `docker-publish` จะคัดลอกแต่ละเวอร์ชันที่เผยแพร่ (และ `:latest` เมื่อเลื่อนระดับ) จาก `ghcr.io/cheaper-inference/omniroute` ไปยังที่เก็บขององค์กร ต้องการความลับ `DOCKERHUB_ORG_USERNAME` / `DOCKERHUB_ORG_TOKEN` หากไม่มีงานเหล่านั้น งานยังคงเป็นสีเขียวโดยมีคำเตือน "Docker Hub org mirror ข้าม" และรีจิสทรีอื่นๆ จะเผยแพร่ตามปกติ หากต้องการเผยแพร่เวอร์ชันที่เผยแพร่ในภายหลัง ให้เรียกใช้** การดำเนินการ → Mirror อิมเมจ Docker ไปยัง Docker Hub org → Run เวิร์กโฟลว์** ด้วย `version=X.Y.Z` (และ `promote_latest` สำหรับเวอร์ชันเสถียรสูงสุด): จะคัดลอกอิมเมจที่มีอยู่ ไม่มีการสร้างใหม่
+**พื้นที่เก็บข้อมูลองค์กร Docker Hub (`cheaperinference/omniroute`):** Docker Hub ไม่สามารถย้ายที่เก็บระหว่างเนมสเปซได้ ดังนั้น `diegosouzapw/omniroute` จะเก็บประวัติการดึงและทุกรีลีส และงาน `mirror-org-dockerhub` ของ `docker-publish` จะคัดลอกแต่ละเวอร์ชันที่เผยแพร่ (และ `:latest` เมื่อเลื่อนระดับ) จาก `ghcr.io/cheaper-inference/omniroute` ไปยังที่เก็บขององค์กร ต้องการความลับ `DOCKERHUB_ORG_USERNAME` / `DOCKERHUB_ORG_TOKEN` หากไม่มีงานเหล่านั้น งานยังคงเป็นสีเขียวโดยมีคำเตือน "Docker Hub org mirror ข้าม" และรีจิสทรีอื่นๆ จะเผยแพร่ตามปกติ หากต้องการเผยแพร่เวอร์ชันที่เผยแพร่ในภายหลัง ให้เรียกใช้** การดำเนินการ → Mirror อิมเมจ Docker ไปยัง Docker Hub org → Run เวิร์กโฟลว์** ด้วย `version=X.Y.Z` (และ `promote_latest` สำหรับเวอร์ชันเสถียรสูงสุด): จะคัดลอกรูปภาพที่มีอยู่ ไม่มีการสร้างใหม่ ภาพรวม Docker Hub ของที่เก็บนั้นได้รับการตั้งค่าด้วยตนเอง: API ที่แก้ไขจะปฏิเสธโทเค็นการเข้าถึงองค์กร
+
+ขั้นตอนการทำงานเดียวกันนี้ยังคัดลอกทุกรีลีสไปยังแพ็คเกจ GHCR ดั้งเดิม `ghcr.io/diegosouzapw/omniroute` จนถึงวันที่ 30-06-2027 ดังนั้นการติดตั้งยังคงถูกปักหมุดไว้เพื่อให้อัปเดตอยู่เสมอ ดัชนีมีคำอธิบาย "moved to `ghcr.io/cheaper-inference/omniroute`" ต้องการความลับ `GHCR_LEGACY_TOKEN` (โทเค็นการเข้าถึงส่วนบุคคลแบบคลาสสิกของ `diegosouzapw` ด้วย `write:packages`); หากไม่มีงานนั้นก็จะข้ามไปพร้อมกับคำเตือน "Legacy GHCR มิเรอร์ข้าม"
 
 ## ช่องทางด่วนสำหรับ Hotfix (ป้ายกำกับ `hotfix`)
 
@@ -399,7 +401,7 @@ node scripts/release/dry-run-lts-cut.mjs --execute --rollback --remote rehearsal
 gh workflow run preview-artifact.yml -f pr_number=<N>   # or add the `preview-artifact` label
 gh run download <run-id> --name preview-artifact-pr<N>-<sha7> --dir preview
 cd preview && sha256sum -c SHA256SUMS
-gh attestation verify omniroute-*.tgz --repo diegosouzapw/OmniRoute
+gh attestation verify omniroute-*.tgz --repo cheaper-inference/OmniRoute
 npm install -g ./omniroute-*.tgz                          # preview install
 ```
 

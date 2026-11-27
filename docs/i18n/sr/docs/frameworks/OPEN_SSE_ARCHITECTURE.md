@@ -169,7 +169,7 @@ needsTranslation(source, target): boolean
 
 ### chatCore.ts (5977 редова)
 
-Тхе** главни обрађивач захтева** . Упркос својој величини, има јасну структуру:
+Тхе** главни обрађивач захтева** . Despite its size, it has a clear structure:
 
 ```ts
 // Pseudo-structure of chatCore.ts
@@ -236,31 +236,31 @@ export async function handleComboChat(body, comboId): Promise<ChatResult> {
 | `context-relay`     | Пребаците контекст на све мете                                                               |
 | `fill-first`        | Попуните квоту пре него што пређете на следећи                                               |
 | `p2c`               | Моћ два избора                                                                               |
-| `random`            | Униформ рандом                                                                               |
-| `least-used`        | Изаберите онај са најмање недавних употреба                                                  |
-| `cost-optimized`    | Прво најјефтинија здрава мета                                                                |
-| `reset-aware`       | Свесни прозора за ресетовање провајдера                                                      |
-| `reset-window`      | Ресетујте рутирање засновано на прозору                                                      |
+| `random`            | Свеже мешање по захтеву                                                                      |
+| `least-used`        | Изаберите онај са најмање забележених захтева                                                |
+| `cost-optimized`    | Прво најнижа каталошка улазна цена                                                           |
+| `reset-aware`       | Преостала квота + хитно ресетујте                                                            |
+| `reset-window`      | Прозор квоте који се најпре ресетује                                                         |
 | `expiry-first`      | Прво потрошите налог чија би квота неискоришћена                                             |
 | `headroom`          | Најпре већина преосталих квота                                                               |
 | `quota-weighted`    | Прескочите исцрпљене рачуне, а затим извуците према преосталој квоти ÷ оптерећења током лета |
-| `strict-random`     | Заиста уједначено (без пондерисања квалитета)                                                |
+| `strict-random`     | Промешани шпил: свака мета једном пре понављања                                              |
 | `auto`              | Користите бодовање са 16 фактора (`autoCombo/`)                                              |
 | `lkgp`              | Први познати добар провајдер                                                                 |
-| `context-optimized` | Најбоље за захтеве дугог контекста                                                           |
-| `cache-optimized`   | Закачите сваки префикс упита за вишекратну употребу на исти налог (погоци у кешу упита)      |
+| `context-optimized` | Largest known context window first                                                           |
+| `cache-optimized`   | Преферирајте налог који ће вероватно држати промпт префикс у кешу                            |
 | `fusion`            | Паралелно се ширите на панел, а затим синтетизујте преко судије (`fusion.ts`)                |
 | `pipeline`          | Ланац корака — излаз сваке мете храни следећу                                                |
-| `jev`               | Опт-ин: TypeSafe Јев признаје који се рангирани уноси покрећу; иначе ваш налог               |
+| `jev`               | Opt-in: TypeSafe Jev admits which ranked entries run; иначе ваш налог                        |
 
 ### base.ts (1170 LOC)
 
 Тхе** апстрактни извршилац** да се свака класа извршиоца проширује (директно или преко `DefaultExecutor` и других подкласа). Садржи:
 
 - `buildUrl()` — подразумевана конструкција URL (подкласе се замењују за прилагођене)
-- `buildHeaders()` — подразумевана заглавља (аутх, цонтент-типе)
-- `transformRequest()` — пролаз кроз подразумевано
-- `execute()` — главна HTTP петља са retry/backoff/breaker
+- `buildHeaders()` — default headers (auth, content-type)
+- `transformRequest()` — pass-through by default
+- `execute()` — the main HTTP loop with retry/backoff/breaker
 
 ```ts
 // open-sse/executors/default.ts

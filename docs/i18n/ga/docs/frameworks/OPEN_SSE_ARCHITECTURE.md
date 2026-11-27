@@ -165,11 +165,11 @@ Scríobhtar déantáin loga glaonna (má tá siad cumasaithe) chuig `${DATA_DIR}
 
 ---
 
-## Eochair-Chomhaid Léim dhomhain
+## Key Files Deep-Dive
 
-### chatCore.ts (5977 líne)
+### chatCore.ts (5977 lines)
 
-Tá an** príomhláimhseálaí iarratais** . In ainneoin a mhéid, tá struchtúr soiléir aige:
+Tá an** main request handler** . In ainneoin a mhéid, tá struchtúr soiléir aige:
 
 ```ts
 // Pseudo-structure of chatCore.ts
@@ -205,11 +205,11 @@ export async function handleChat(request: NextRequest) {
 }
 ```
 
-In ainneoin a bheith ina fheidhm ollmhór amháin, tá sé eagraithe isteach** ailt trácht** an léarscáil sin chuig an bpíblíne 5-chéim.
+In ainneoin a bheith ina fheidhm ollmhór amháin, tá sé eagraithe isteach** commented sections** an léarscáil sin chuig an bpíblíne 5-chéim.
 
 ### combo.ts (4456 LOC)
 
-Tá an** inneall ródaithe** a réitíonn teaglama do spriocanna ordaithe.
+Tá an** routing engine** a réitíonn teaglama do spriocanna ordaithe.
 
 ```ts
 // services/combo.ts
@@ -226,36 +226,36 @@ export async function handleComboChat(body, comboId): Promise<ChatResult> {
 }
 ```
 
-Tacaíochtaí** 22 straitéis ródaithe** (féach `src/shared/constants/routingStrategies.ts`):
+Supports **22 routing strategies** (see `src/shared/constants/routingStrategies.ts`):
 
-| Straitéis           | Iompar                                                                                |
-| ------------------- | ------------------------------------------------------------------------------------- |
-| `priority`          | Liosta ordaithe den chéad sprioc                                                      |
-| `weighted`          | Dóchúil de réir meáchain in aghaidh an sprice                                         |
-| `round-robin`       | Rothaigh trí spriocanna in ord                                                        |
-| `context-relay`     | Tabhair comhthéacs trasna na spriocanna                                               |
-| `fill-first`        | Líon an cuóta roimh bogadh go dtí an chéad cheann eile                                |
-| `p2c`               | Cumhacht dhá rogha                                                                    |
-| `random`            | Éide randamach                                                                        |
-| `least-used`        | Roghnaigh an ceann is lú úsáidí le déanaí                                             |
-| `cost-optimized`    | An sprioc sláintiúil is saoire ar dtús                                                |
-| `reset-aware`       | Feasach ar fhuinneoga athshocrú soláthraí                                             |
-| `reset-window`      | Athshocraigh ródú fuinneogbhunaithe                                                   |
-| `expiry-first`      | Caith an cuntas a rachadh a chuóta in éag gan úsáid ar dtús                           |
-| `headroom`          | An chuid is mó de spás cloiginn fágtha ar dtús                                        |
-| `quota-weighted`    | Léim amach cuntais ídithe, ansin tarraing trí chuóta fágtha ÷ ualach in-eitilte       |
-| `strict-random`     | Fíor aonfhoirmeach (gan ualú cáilíochta)                                              |
-| `auto`              | Úsáid scóráil 16-fachtóir (`autoCombo/`)                                              |
-| `lkgp`              | An soláthraí maith is déanaí ar a dtugtar ar dtús                                     |
-| `context-optimized` | Is fearr le haghaidh iarratais fad-chomhthéacs                                        |
-| `cache-optimized`   | Pinn gach réimír leide ath-inúsáidte chuig an gcuntas céanna (amas leid-taisce)       |
-| `fusion`            | Fan amach chuig painéal ag an am céanna, ansin sintéis trí bhreitheamh (`fusion.ts`)  |
-| `pipeline`          | Céimeanna slabhra — cothaíonn aschur gach sprice an chéad cheann eile                 |
-| `jev`               | Liostáil: TypeSafe admhaíonn Jev cé na hiontrálacha rangaithe a ritheann; eile d'ordú |
+| Straitéis           | Behavior                                                                                  |
+| ------------------- | ----------------------------------------------------------------------------------------- |
+| `priority`          | Liosta ordaithe den chéad sprioc                                                          |
+| `weighted`          | Dóchúil de réir meáchain in aghaidh an sprice                                             |
+| `round-robin`       | Rothaigh trí spriocanna in ord                                                            |
+| `context-relay`     | Tabhair comhthéacs trasna na spriocanna                                                   |
+| `fill-first`        | Líon an cuóta roimh bogadh go dtí an chéad cheann eile                                    |
+| `p2c`               | Power of two choices                                                                      |
+| `random`            | Suaitheadh úr de réir iarratais                                                           |
+| `least-used`        | Roghnaigh an ceann leis an líon is lú iarratas taifeadta                                  |
+| `cost-optimized`    | An praghas ionchuir catalóige is ísle ar dtús                                             |
+| `reset-aware`       | An cuóta atá fágtha + práinne a athshocrú                                                 |
+| `reset-window`      | Fuinneog cuóta a athshocróidh is túisce ar dtús                                           |
+| `expiry-first`      | Caith an cuntas a rachadh a chuóta in éag gan úsáid ar dtús                               |
+| `headroom`          | An chuid is mó de spás cloiginn fágtha ar dtús                                            |
+| `quota-weighted`    | Léim amach cuntais ídithe, ansin tarraing trí chuóta fágtha ÷ ualach in-eitilte           |
+| `strict-random`     | Deic shuffled: gach sprioc uair amháin roimh athrá                                        |
+| `auto`              | Úsáid scóráil 16-fachtóir (`autoCombo/`)                                                  |
+| `lkgp`              | An soláthraí maith is déanaí ar a dtugtar ar dtús                                         |
+| `context-optimized` | An fhuinneog comhthéacs is mó atá ar eolas ar dtús                                        |
+| `cache-optimized`   | B'fhearr leat an cuntas ar dócha go mbeidh an réimír pras i dtaisce                       |
+| `fusion`            | Fan amach chuig painéal ag an am céanna, ansin sintéis trí bhreitheamh (`fusion.ts`)      |
+| `pipeline`          | Céimeanna slabhra — cothaíonn aschur gach sprice an chéad cheann eile                     |
+| `jev`               | Liostáil: TypeSafe admhaíonn Jev cé na hiontrálacha rangaithe a ritheann; else your order |
 
 ### base.ts (1170 LOC)
 
-Tá an** seiceadóir teibí** go leathnaíonn gach aicme seiceadóra (go díreach nó trí `DefaultExecutor` agus fo-aicmí eile). Tá:
+Tá an** abstract executor** go leathnaíonn gach aicme seiceadóra (go díreach nó trí `DefaultExecutor` agus fo-aicmí eile). It contains:
 
 - `buildUrl()` — tógáil réamhshocraithe URL (sáraíonn fo-aicmí le haghaidh saincheaptha)
 - ceanntásca réamhshocraithe `buildHeaders()` — (auth, cineál ábhair)

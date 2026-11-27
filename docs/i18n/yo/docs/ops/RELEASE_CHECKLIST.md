@@ -58,9 +58,11 @@ npm run test:e2e           # àṣàyàn ni, ṣùgbọ́n a dábàá rẹ̀
 
 **Iwe-iṣere ti o bajẹ (ko yipada):** `npm deprecate omniroute@<bad> "<reason> — use <fixed>"` gẹgẹbi ifasilẹ aiyipada (awọn iṣẹju, iyipada); `npm unpublish` nikan inu awọn window 72h/no-dependents ati ki o ko bi akọkọ Gbe. Docker: maṣe tunkọ ẹya kan tag tag — rollback n ṣe atunto `latest` si arosọ ti o dara to kẹhin.
 
-**Docker Hub `latest` (beere lori gbogbo atẹjade SemVer iduroṣinṣin):** iṣan-iṣẹ `docker-publish` gbọdọ tag** mejeeji** `X.Y.Z` ati, nigbati `should-promote-latest.sh` gba eyi ni iduroṣinṣin SemVer ti o ga julọ, `:latest` pẹlu awọn** kanna Daijesti** . Lẹhin iṣẹ naa: Hub `latest` daijesti dọgbadọgba SemVer daijesti tuntun ati gbigbe `last_updated`. Maṣe fi `:latest` silẹ lori kikọ agbalagba lakoko awọn akọsilẹ itusilẹ sọrọ nipa awọn atunṣe ti o wa lori git nikan. Kọ quickstarts lo `:latest`; GitOps yẹ ki o tọju pinning `X.Y.Z`. Wo [awọn ikanni itusilẹ Docker](../guides/DOCKER_GUIDE.md#release-channels) ati #10317.
+**Docker Hub `latest` (beere lori gbogbo atẹjade SemVer iduroṣinṣin):** iṣan-iṣẹ `docker-publish` gbọdọ tag** mejeeji** `X.Y.Z` ati, nigbati `should-promote-latest.sh` gba eyi ni iduroṣinṣin SemVer ti o ga julọ, `:latest` pẹlu awọn** kanna Daijesti** . Lẹhin iṣẹ naa: Hub `latest` daijesti dọgbadọgba SemVer daijesti tuntun ati gbigbe `last_updated`. Maṣe fi `:latest` silẹ lori kikọ agbalagba lakoko ti awọn akọsilẹ idasilẹ sọrọ nipa awọn atunṣe ti o wa lori git nikan. Kọ quickstarts lo `:latest`; GitOps yẹ ki o tọju pinni `X.Y.Z`. Wo [awọn ikanni itusilẹ Docker](../guides/DOCKER_GUIDE.md#release-channels) ati #10317.
 
-**ibi ipamọ agbari Docker Hub (`cheaperinference/omniroute`):** Docker Hub ko le gbe ibi ipamọ kan laarin awọn aaye orukọ, nitorinaa `diegosouzapw/omniroute` tọju itan-akọọlẹ fifa rẹ ati gbogbo itusilẹ, ati iṣẹ `mirror-org-dockerhub` ti awọn ẹda `docker-publish` ẹya kọọkan ti o tu silẹ (ati `:latest` nigbati igbega) lati `ghcr.io/cheaper-inference/omniroute` si ibi ipamọ agbari. O nilo awọn asiri `DOCKERHUB_ORG_USERNAME` / `DOCKERHUB_ORG_TOKEN` ; laisi wọn iṣẹ naa duro alawọ ewe pẹlu ikilọ “Docker Hub org” ikilọ ati pe awọn iforukọsilẹ miiran ṣe atẹjade ni deede. Lati ṣe atẹjade ẹya ti o tu silẹ nibẹ nigbamii, ṣiṣe** Awọn iṣe → Digi Docker aworan si Docker Hub org → Ṣiṣe bisesenlo** pẹlu `version=X.Y.Z` (ati `promote_latest` fun ẹya iduroṣinṣin to ga julọ): o daakọ awọn aworan ti o wa, ko si atunṣe.
+**ibi ipamọ agbari Docker Hub (`cheaperinference/omniroute`):** Docker Hub ko le gbe ibi ipamọ kan laarin awọn aaye orukọ, nitorinaa `diegosouzapw/omniroute` tọju itan-akọọlẹ fifa rẹ ati gbogbo itusilẹ, ati iṣẹ `mirror-org-dockerhub` ti awọn ẹda `docker-publish` ẹya kọọkan ti o tu silẹ (ati `:latest` nigbati igbega) lati `ghcr.io/cheaper-inference/omniroute` si ibi ipamọ agbari. O nilo awọn asiri `DOCKERHUB_ORG_USERNAME` / `DOCKERHUB_ORG_TOKEN` ; laisi wọn iṣẹ naa duro alawọ ewe pẹlu ikilọ “Docker Hub org” ikilọ ati pe awọn iforukọsilẹ miiran ṣe atẹjade ni deede. Lati ṣe atẹjade ẹya ti o tu silẹ nibẹ nigbamii, ṣiṣe** Awọn iṣe → Digi Docker aworan si Docker Hub org → Ṣiṣe bisesenlo** pẹlu `version=X.Y.Z` (ati `promote_latest` fun ẹya iduroṣinṣin to ga julọ): o daakọ awọn aworan ti o wa, ko si atunṣe. Akopọ Docker Hub ti ibi ipamọ yẹn ti ṣeto nipasẹ ọwọ: awọn API ti o ṣatunkọ o kọ Awọn ami Wiwọle Wiwọle Ẹgbẹ.
+
+Ṣiṣan iṣẹ-ṣiṣe kanna tun ṣe idaako gbogbo itusilẹ si package GHCR package `ghcr.io/diegosouzapw/omniroute` titi di ọdun 2027-06-30, nitorinaa awọn fifi sori ẹrọ tun pin si rẹ tọju imudojuiwọn; atọka rẹ gbejade "yi lọ si `ghcr.io/cheaper-inference/omniroute`" apejuwe. O nilo aṣiri `GHCR_LEGACY_TOKEN` (àmi iwọle ti ara ẹni Ayebaye ti `diegosouzapw` pẹlu `write:packages`); laisi rẹ pe iṣẹ fo pẹlu ikilọ "Legacy GHCR digi ti o fo".
 
 ## Ọ̀nà-Yíyára Hotfix (àmì `hotfix`)
 
@@ -357,7 +359,7 @@ Ikede Radar naa ni ifaramọ pẹlumọmọ pẹlu `active: false`. Muu ṣiṣ�
 
 ## 3.9.0 LTS ge (atunṣe ni 3.8.58)
 
-Lẹhin v3.8.59 ti ikede ti o tẹle jẹ 3.9.0, ati imọran rẹ di awọn ẹka igba pipẹ meji: `stable/v3` (laini v3 LTS, npm `latest`) ati `develop` (v4, bumped to 4.0.0, npm `nightly`). Awoṣe branch/channel, ibudo-iwaju ati awọn akole wa ni [RELEASE_STRATEGY.md](./RELEASE_STRATEGY.md) ; Ilana naa wa ninu [ROADMAP](../../ROADMAP.md) (Ipele 3). Awọn ge nṣiṣẹ lẹẹkan; 3.8.58 tun ṣe lati pari lati pari lori orita, ati 3.8.59 tilekun pẹlu [akojọ ayẹwo GO/NO-GO](./LTS_GO_NO_GO.md).
+Lẹhin v3.8.59 ti ikede ti o tẹle jẹ 3.9.0, ati imọran rẹ di awọn ẹka igba pipẹ meji: `stable/v3` (laini v3 LTS, npm `latest`) ati `develop` (v4, bumped to 4.0.0, npm `nightly`). Awoṣe branch/channel, ibudo-iwaju ati awọn akole wa ni [RELEASE_STRATEGY.md](./RELEASE_STRATEGY.md) ; Ilana naa wa ninu [ROADMAP](../../ROADMAP.md) (Ipele 3). Awọn ge nṣiṣẹ ni ẹẹkan; 3.8.58 tun ṣe lati pari lati pari lori orita, ati 3.8.59 tilekun pẹlu [akojọ ayẹwo GO/NO-GO](./LTS_GO_NO_GO.md).
 
 ### Ṣiṣe-gbẹ (ka-nikan, ailewu nigbakugba)
 
@@ -399,7 +401,7 @@ Iṣe idagbasoke ijalu jẹ itumọ pẹlu git Plumbing (ko si igi ti n ṣiṣ�
 gh workflow run preview-artifact.yml -f pr_number=<N>   # or add the `preview-artifact` label
 gh run download <run-id> --name preview-artifact-pr<N>-<sha7> --dir preview
 cd preview && sha256sum -c SHA256SUMS
-gh attestation verify omniroute-*.tgz --repo diegosouzapw/OmniRoute
+gh attestation verify omniroute-*.tgz --repo cheaper-inference/OmniRoute
 npm install -g ./omniroute-*.tgz                          # preview install
 ```
 
